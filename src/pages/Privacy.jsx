@@ -9,7 +9,7 @@ export default function Privacy() {
       <h2>1. Data We Collect</h2>
       <p><strong>From subscribing businesses:</strong> business name, owner and team names, contact details, login credentials (passwords stored hashed), business content you provide (products, services, prices, knowledge base, templates), and billing records.</p>
       <p><strong>From WhatsApp conversations:</strong> messages, media and contact numbers exchanged between a subscribing business and its customers are processed and stored so the business can operate its inbox, AI assistant, leads, orders and appointments. This data belongs to the subscribing business; we process it on their behalf.</p>
-      <p><strong>From website visitors:</strong> basic technical data (IP, browser type) via standard server logs. We do not run third-party advertising trackers on this site.</p>
+      <p><strong>From website visitors:</strong> basic technical data (IP, browser type) via standard server logs, and anonymous usage statistics via Google Analytics (pages visited, approximate location, device type) to understand how the site is used. We do not run third-party advertising trackers on this site.</p>
 
       <h2>2. How We Use Data</h2>
       <p>To provide and improve the Services: routing and storing messages, generating AI replies, sending notifications, producing analytics for the business, billing, support and fraud prevention. We do not sell personal data. We do not use one business's private data to serve another business.</p>

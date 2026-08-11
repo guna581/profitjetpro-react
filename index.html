@@ -14,6 +14,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://profitjetpro.com" />
     <meta property="og:image" content="https://profitjetpro.com/profitjet-logo-text-transparent.png" />
+    <!-- Google tag (gtag.js) — page_view is sent manually by the router so SPA navigations are all counted -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8W0KG46ZXC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8W0KG46ZXC', { send_page_view: false });
+    </script>
   </head>
   <body>
     <div id="root"></div>

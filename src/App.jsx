@@ -27,6 +27,23 @@ function ScrollToTop() {
   return null
 }
 
+/** Sends a GA4 page_view on first load AND every in-app navigation. */
+function Analytics() {
+  const location = useLocation()
+  useEffect(() => {
+    // Defer one tick so the destination page's document.title is already set.
+    const t = setTimeout(() => {
+      window.gtag?.('event', 'page_view', {
+        page_path: location.pathname + location.search,
+        page_location: window.location.href,
+        page_title: document.title,
+      })
+    }, 0)
+    return () => clearTimeout(t)
+  }, [location])
+  return null
+}
+
 export default function App() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -35,6 +52,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
+      <Analytics />
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
