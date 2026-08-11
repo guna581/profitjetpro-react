@@ -23,8 +23,13 @@ export default function Contact() {
             <p className="text-sm text-slate-600">Technology Partner for Business Growth</p>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Location</p>
-            <p className="mt-1 text-sm text-slate-700">Karaikudi, Sivaganga District,<br />Tamil Nadu, India — 630002</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Office</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">
+              02/3134, Sarmajeeth Complex,<br />
+              Near C.K. Mahal, Navarathna Nagar,<br />
+              Burma Colony, Kalanivasal,<br />
+              Karaikudi, Tamil Nadu — 630002
+            </p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Business hours</p>
