@@ -25,43 +25,15 @@ const PhotoBubble = ({ from, emoji, gradient, caption, time }) => (
   </div>
 )
 
+const Note = ({ children }) => (
+  <div className="flex justify-start">
+    <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">{children}</div>
+  </div>
+)
+
 const CHATS = [
   {
-    initials: 'SV', name: 'Sri Velan Pharmacy', tag: 'Product selling · Pharmacy',
-    footer: 'Order + payment handled 100% by AI — while the owner slept',
-    body: (
-      <>
-        <Bubble from="them" time="11:42 PM">Dolo 650 irukka? Home delivery pannuvingala?</Bubble>
-        <Bubble from="me" time="11:42 PM">Irukku sir! Dolo 650 — ₹30 (15 tablets). Gandhipuram area kulla 45 nimisham la delivery pannuvom. Evvalavu strips venum? 😊</Bubble>
-        <Bubble from="them" time="11:43 PM">2 strips. Location anuppuren</Bubble>
-        <Bubble from="me" time="11:43 PM">Super! Order confirmed — ORD-114 · 2 × Dolo 650 = ₹60. Payment QR anuppuren, screenshot share pannunga 👇</Bubble>
-        <div className="flex justify-start">
-          <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">
-            ✅ <em>Payment verified automatically · Owner notified</em>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    initials: 'SD', name: 'Smile Dental Clinic', tag: 'Appointment booking · Clinic',
-    footer: 'Slot booked & doctor notified — zero calls, zero waiting',
-    body: (
-      <>
-        <Bubble from="them" time="9:14 PM">Teeth cleaning ku appointment venum. Naalaikku free ah?</Bubble>
-        <Bubble from="me" time="9:14 PM">Vanakkam! 🦷 Teeth cleaning — ₹800, 30 nimisham. Naalaikku free slots: 11:00 AM, 4:30 PM, 6:00 PM. Ethu convenient?</Bubble>
-        <Bubble from="them" time="9:15 PM">6 PM ok. Peru Ramesh</Bubble>
-        <Bubble from="me" time="9:15 PM">Booked! ✅ Ramesh — naalai 6:00 PM, teeth cleaning with Dr. Priya. Clinic address & reminder anuppuvom. Vera edhavadhu doubt irukka?</Bubble>
-        <div className="flex justify-start">
-          <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">
-            📅 <em>Appointment saved · Doctor's app updated</em>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    initials: 'KR', name: 'KR Realty Karaikudi', tag: 'Real estate · Property matching',
+    initials: 'KR', name: 'KR Realty Karaikudi', tag: 'Real estate',
     footer: 'Buyer qualified, property shared & site visit booked by AI',
     body: (
       <>
@@ -71,6 +43,151 @@ const CHATS = [
           caption={<><strong>Green Park Residency</strong> — 2BHK, 980 sq.ft, ₹42.5 L · East facing · DTCP approved</>} />
         <Bubble from="them" time="8:04 PM">Nalla irukku! Direct ah pakalama?</Bubble>
         <Bubble from="me" time="8:04 PM">Kandippa! Site visit naalai evening 5 PM ku book pannuren. Unga peru & phone number sollunga 😊</Bubble>
+      </>
+    ),
+  },
+  {
+    initials: 'SV', name: 'Sri Velan Pharmacy', tag: 'Pharmacy',
+    footer: 'Order + payment handled 100% by AI — while the owner slept',
+    body: (
+      <>
+        <Bubble from="them" time="11:42 PM">Dolo 650 irukka? Home delivery pannuvingala?</Bubble>
+        <Bubble from="me" time="11:42 PM">Irukku sir! Dolo 650 — ₹30 (15 tablets). Gandhipuram area kulla 45 nimisham la delivery pannuvom. Evvalavu strips venum? 😊</Bubble>
+        <Bubble from="them" time="11:43 PM">2 strips. Location anuppuren</Bubble>
+        <Bubble from="me" time="11:43 PM">Super! Order confirmed — ORD-114 · 2 × Dolo 650 = ₹60. Payment QR anuppuren, screenshot share pannunga 👇</Bubble>
+        <Note>✅ <em>Payment verified automatically · Owner notified</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'SD', name: 'Smile Dental Clinic', tag: 'Clinic',
+    footer: 'Slot booked & doctor notified — zero calls, zero waiting',
+    body: (
+      <>
+        <Bubble from="them" time="9:14 PM">Teeth cleaning ku appointment venum. Naalaikku free ah?</Bubble>
+        <Bubble from="me" time="9:14 PM">Vanakkam! 🦷 Teeth cleaning — ₹800, 30 nimisham. Naalaikku free slots: 11:00 AM, 4:30 PM, 6:00 PM. Ethu convenient?</Bubble>
+        <Bubble from="them" time="9:15 PM">6 PM ok. Peru Ramesh</Bubble>
+        <Bubble from="me" time="9:15 PM">Booked! ✅ Ramesh — naalai 6:00 PM with Dr. Priya. Clinic address & reminder anuppuvom. Vera edhavadhu doubt irukka?</Bubble>
+        <Note>📅 <em>Appointment saved · Doctor's app updated</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'AM', name: 'Amman Super Market', tag: 'Super market',
+    footer: 'Grocery list converted to a paid order in one chat',
+    body: (
+      <>
+        <Bubble from="them" time="7:20 AM">Rice 5kg, thovaram paruppu 1kg, sugar 2kg — delivery pannunga</Bubble>
+        <Bubble from="me" time="7:20 AM">Good morning! 🛒 Ponni rice 5kg ₹340 + toor dal 1kg ₹145 + sugar 2kg ₹90 = <strong>₹575</strong>. Address confirm pannunga, 1 hour la delivery!</Bubble>
+        <Bubble from="them" time="7:21 AM">Burma colony, 3rd street. GPay ah?</Bubble>
+        <Bubble from="me" time="7:21 AM">Yes! Payment QR anuppuren — ORD-231. Screenshot share pannunga, bill um vandhurum 👍</Bubble>
+        <Note>✅ <em>Paid · Packing list sent to store staff</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'GA', name: 'GlobalPath Abroad Studies', tag: 'Study abroad',
+    footer: 'Lead qualified & counselling call booked automatically',
+    body: (
+      <>
+        <Bubble from="them" time="10:05 PM">Canada la MS panna interest. Process enna?</Bubble>
+        <Bubble from="me" time="10:05 PM">Great choice! 🇨🇦 Konjam details sollunga: UG degree & percentage? IELTS ezhudhirukingala?</Bubble>
+        <Bubble from="them" time="10:06 PM">B.E. Mech, 72%. IELTS innum illa</Bubble>
+        <Bubble from="me" time="10:06 PM">Super, 72% ku nalla university options irukku! IELTS coaching um naanga arrange pannuvom. Free counselling call naalai 11 AM ok va? Senior counsellor Priya mam pesuvanga 😊</Bubble>
+        <Note>👤 <em>Lead saved: Canada · MS · Mech · IELTS needed</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'DH', name: 'DreamHome Interiors', tag: 'Interior design',
+    footer: 'Requirement captured with budget — design visit scheduled',
+    body: (
+      <>
+        <Bubble from="them" time="6:40 PM">2BHK flat ku full interior estimate venum</Bubble>
+        <Bubble from="me" time="6:40 PM">Vanakkam! 🛋️ Unga flat size (sq.ft) & area sollunga. Modular kitchen + wardrobes + false ceiling ellam venuma?</Bubble>
+        <Bubble from="them" time="6:41 PM">950 sqft, Karaikudi. Kitchen + hall TV unit mukkiyam. Budget 4-5 lakhs</Bubble>
+        <Bubble from="me" time="6:42 PM">Perfect range! Andha budget la premium finish kudukalam. Free design consultation + 3D preview ku Saturday 11 AM ok va? Site visit um free 😊</Bubble>
+        <Note>👤 <em>Lead: 950 sqft · Kitchen + TV unit · ₹4–5 L</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'SP', name: 'SunPower Solar Solutions', tag: 'Solar installation',
+    footer: 'Subsidy doubt cleared & site inspection booked at night',
+    body: (
+      <>
+        <Bubble from="them" time="9:50 PM">Veetuku solar podanum. Subsidy kedaikuma? Cost evvalavu?</Bubble>
+        <Bubble from="me" time="9:50 PM">Sir, 3kW residential system ku PM Surya Ghar subsidy varaikkum kedaikum! ☀️ Monthly EB bill evvalavu varudhu?</Bubble>
+        <Bubble from="them" time="9:51 PM">3000-3500 varudhu</Bubble>
+        <Bubble from="me" time="9:51 PM">Appo 3kW correct fit — bill 90% varaikkum kammi aagum, 4-5 varusham la full return! Free roof inspection ku engineer eppo varalam — naalai or Sunday?</Bubble>
+        <Note>👤 <em>Lead: 3kW · EB ₹3.5k/mo · Inspection requested</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'RW', name: 'RideWheels Used Cars & Bikes', tag: 'Used vehicles',
+    footer: 'Stock shared with photos & test drive booked by AI',
+    body: (
+      <>
+        <Bubble from="them" time="8:30 PM">1 lakh budget la nalla condition bike irukka?</Bubble>
+        <Bubble from="me" time="8:30 PM">Irukku sir! 🏍️ Unga budget la top pick:</Bubble>
+        <PhotoBubble from="me" emoji="🏍️" gradient="from-sky-200 to-blue-300" time="8:31 PM"
+          caption={<><strong>Classic 350 (2022)</strong> — 18,400 km · Single owner · ₹98,000 · Insurance valid</>} />
+        <Bubble from="them" time="8:32 PM">Test ride pannalama?</Bubble>
+        <Bubble from="me" time="8:32 PM">Sure! Naalai 10 AM – 7 PM la eppo venum na vaanga. Unga peru sollunga, bike ready pannirukirom 😊</Bubble>
+      </>
+    ),
+  },
+  {
+    initials: 'HT', name: 'HolidayTrails Tours', tag: 'Travel agency',
+    footer: 'Package matched to budget — booking call scheduled',
+    body: (
+      <>
+        <Bubble from="them" time="10:15 PM">Family trip — Kodaikanal 2 nights, 4 members. Package irukka?</Bubble>
+        <Bubble from="me" time="10:15 PM">Super choice! 🏔️ 2N/3D Kodaikanal family package — hotel + cab + sightseeing + breakfast. Travel date eppo plan panreenga?</Bubble>
+        <Bubble from="them" time="10:16 PM">Next month 15th. Budget per head evvalavu aagum?</Bubble>
+        <Bubble from="me" time="10:16 PM">Andha season ku nalla rates kedaikum! Exact quote ku naalai kaalai team call pannattuma? 10 nimisham la full itinerary + price sollituvanga 😊</Bubble>
+        <Note>👤 <em>Lead: Kodaikanal · 4 pax · 15th next month</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'IF', name: 'IronFit Premium Gym', tag: 'Premium gym',
+    footer: 'Free trial booked — membership pitch happens in person',
+    body: (
+      <>
+        <Bubble from="them" time="6:05 AM">Membership plans enna? Morning batch timing?</Bubble>
+        <Bubble from="me" time="6:05 AM">Good morning! 💪 Morning batch 5 AM – 10 AM, personal trainer + diet plan included. Weight loss ah, muscle gain ah — unga goal enna?</Bubble>
+        <Bubble from="them" time="6:06 AM">Weight loss. 3 month plan irukka?</Bubble>
+        <Bubble from="me" time="6:06 AM">Irukku! Weight-loss program la trainer + diet chart + weekly tracking. First <strong>free trial session</strong> naalai 6:30 AM ku book pannattuma? Neenga paathutu decide pannunga 😊</Bubble>
+        <Note>📅 <em>Trial booked · Trainer assigned</em></Note>
+      </>
+    ),
+  },
+  {
+    initials: 'TC', name: 'Trendy Collections', tag: 'WhatsApp seller',
+    footer: 'Catalog shared, order placed & paid — pure WhatsApp commerce',
+    body: (
+      <>
+        <Bubble from="them" time="9:28 PM">Insta la paatha blue saree innum stock irukka?</Bubble>
+        <Bubble from="me" time="9:28 PM">Irukku ma! 😍 Idhu dhaan:</Bubble>
+        <PhotoBubble from="me" emoji="🥻" gradient="from-indigo-200 to-violet-300" time="9:28 PM"
+          caption={<><strong>Soft silk saree — Royal Blue</strong> · ₹1,499 · Free shipping today</>} />
+        <Bubble from="them" time="9:29 PM">Semma! Order panren. COD ah?</Bubble>
+        <Bubble from="me" time="9:29 PM">Online payment ku 5% off ma — ₹1,424 dhaan! QR anuppuren, address um sollunga 📦 ORD-88 confirm!</Bubble>
+      </>
+    ),
+  },
+  {
+    initials: 'GB', name: 'Glow & Grace Beauty Studio', tag: 'Salon & beauty',
+    footer: 'Bridal enquiry converted to a confirmed booking',
+    body: (
+      <>
+        <Bubble from="them" time="8:45 PM">Bridal makeup package details venum. March 2nd wedding</Bubble>
+        <Bubble from="me" time="8:45 PM">Congratulations! 👰✨ Bridal packages: Classic, Premium (HD makeup + saree draping + hairstyle), Luxury (airbrush + trial included). Trial session venuma?</Bubble>
+        <Bubble from="them" time="8:46 PM">Premium. Trial eppo varalam?</Bubble>
+        <Bubble from="me" time="8:46 PM">Premium super choice! Trial ku indha Sunday 11 AM free irukku — book pannattuma? March 2nd date um ippove block pannirukiren 💄</Bubble>
+        <Note>📅 <em>Trial booked · Wedding date blocked</em></Note>
       </>
     ),
   },
