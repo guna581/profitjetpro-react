@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CTA, Section, Card, Check, usePageTitle, wa } from '../ui.jsx'
 
@@ -11,8 +12,77 @@ const Bubble = ({ from, children, time }) => (
   </div>
 )
 
+/** A photo message bubble (CSS mockup — gradient + emoji stands in for the image). */
+const PhotoBubble = ({ from, emoji, gradient, caption, time }) => (
+  <div className={`flex ${from === 'me' ? 'justify-end' : 'justify-start'}`}>
+    <div className={`max-w-[80%] overflow-hidden rounded-2xl shadow-sm ${from === 'me' ? 'rounded-br-sm bg-[#d9fdd3]' : 'rounded-bl-sm bg-white'}`}>
+      <div className={`flex h-24 w-52 items-center justify-center bg-gradient-to-br ${gradient} text-4xl`}>{emoji}</div>
+      <div className="px-3.5 py-2 text-[13px] leading-snug text-slate-800">
+        {caption}
+        <span className="ml-2 align-bottom text-[10px] text-slate-400">{time}</span>
+      </div>
+    </div>
+  </div>
+)
+
+const CHATS = [
+  {
+    initials: 'SV', name: 'Sri Velan Pharmacy', tag: 'Product selling · Pharmacy',
+    footer: 'Order + payment handled 100% by AI — while the owner slept',
+    body: (
+      <>
+        <Bubble from="them" time="11:42 PM">Dolo 650 irukka? Home delivery pannuvingala?</Bubble>
+        <Bubble from="me" time="11:42 PM">Irukku sir! Dolo 650 — ₹30 (15 tablets). Gandhipuram area kulla 45 nimisham la delivery pannuvom. Evvalavu strips venum? 😊</Bubble>
+        <Bubble from="them" time="11:43 PM">2 strips. Location anuppuren</Bubble>
+        <Bubble from="me" time="11:43 PM">Super! Order confirmed — ORD-114 · 2 × Dolo 650 = ₹60. Payment QR anuppuren, screenshot share pannunga 👇</Bubble>
+        <div className="flex justify-start">
+          <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">
+            ✅ <em>Payment verified automatically · Owner notified</em>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    initials: 'SD', name: 'Smile Dental Clinic', tag: 'Appointment booking · Clinic',
+    footer: 'Slot booked & doctor notified — zero calls, zero waiting',
+    body: (
+      <>
+        <Bubble from="them" time="9:14 PM">Teeth cleaning ku appointment venum. Naalaikku free ah?</Bubble>
+        <Bubble from="me" time="9:14 PM">Vanakkam! 🦷 Teeth cleaning — ₹800, 30 nimisham. Naalaikku free slots: 11:00 AM, 4:30 PM, 6:00 PM. Ethu convenient?</Bubble>
+        <Bubble from="them" time="9:15 PM">6 PM ok. Peru Ramesh</Bubble>
+        <Bubble from="me" time="9:15 PM">Booked! ✅ Ramesh — naalai 6:00 PM, teeth cleaning with Dr. Priya. Clinic address & reminder anuppuvom. Vera edhavadhu doubt irukka?</Bubble>
+        <div className="flex justify-start">
+          <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">
+            📅 <em>Appointment saved · Doctor's app updated</em>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    initials: 'KR', name: 'KR Realty Karaikudi', tag: 'Real estate · Property matching',
+    footer: 'Buyer qualified, property shared & site visit booked by AI',
+    body: (
+      <>
+        <Bubble from="them" time="8:02 PM">2BHK flat venum, budget 45 lakhs, Sekkalai side</Bubble>
+        <Bubble from="me" time="8:02 PM">Super choice sir! 🏠 Sekkalai area la unga budget ku oru perfect match irukku:</Bubble>
+        <PhotoBubble from="me" emoji="🏠" gradient="from-amber-200 to-orange-300" time="8:03 PM"
+          caption={<><strong>Green Park Residency</strong> — 2BHK, 980 sq.ft, ₹42.5 L · East facing · DTCP approved</>} />
+        <Bubble from="them" time="8:04 PM">Nalla irukku! Direct ah pakalama?</Bubble>
+        <Bubble from="me" time="8:04 PM">Kandippa! Site visit naalai evening 5 PM ku book pannuren. Unga peru & phone number sollunga 😊</Bubble>
+      </>
+    ),
+  },
+]
+
 export default function Home() {
   usePageTitle('')
+  const [slide, setSlide] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setSlide((s) => (s + 1) % CHATS.length), 5500)
+    return () => clearInterval(t)
+  }, [])
   return (
     <>
       {/* Hero */}
@@ -41,30 +111,40 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Chat mockup */}
+          {/* Chat mockup — auto-sliding across industries */}
           <div className="mx-auto w-full max-w-sm">
             <div className="overflow-hidden rounded-3xl border-8 border-slate-900 bg-[#efeae2] shadow-2xl">
               <div className="flex items-center gap-3 bg-brand-800 px-4 py-3 text-white">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-bold">SV</div>
-                <div>
-                  <p className="text-sm font-semibold">Sri Velan Pharmacy</p>
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-bold">{CHATS[slide].initials}</div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{CHATS[slide].name}</p>
                   <p className="text-[11px] text-emerald-200">online</p>
                 </div>
+                <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold">{CHATS[slide].tag}</span>
               </div>
-              <div className="space-y-2.5 px-3 py-4">
-                <Bubble from="them" time="11:42 PM">Dolo 650 irukka? Home delivery pannuvingala?</Bubble>
-                <Bubble from="me" time="11:42 PM">Irukku sir! Dolo 650 — ₹30 (15 tablets). Gandhipuram area kulla 45 nimisham la delivery pannuvom. Evvalavu strips venum? 😊</Bubble>
-                <Bubble from="them" time="11:43 PM">2 strips. Location anuppuren</Bubble>
-                <Bubble from="me" time="11:43 PM">Super! Order confirmed — ORD-114 · 2 × Dolo 650 = ₹60. Payment QR anuppuren, screenshot share pannunga 👇</Bubble>
-                <div className="flex justify-start">
-                  <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-[12px] text-slate-500 shadow-sm">
-                    ✅ <em>Payment verified automatically · Owner notified</em>
-                  </div>
+
+              <div className="overflow-hidden">
+                <div className="flex transition-transform duration-700 ease-in-out"
+                     style={{ transform: `translateX(-${slide * 100}%)` }}>
+                  {CHATS.map((c) => (
+                    <div key={c.name} className="w-full shrink-0 space-y-2.5 px-3 py-4" style={{ minHeight: 320 }}>
+                      {c.body}
+                    </div>
+                  ))}
                 </div>
               </div>
+
               <div className="bg-[#f0f2f5] px-4 py-2.5 text-center text-[11px] text-slate-400">
-                Handled 100% by ProfitJet Pro AI — while the owner slept
+                {CHATS[slide].footer}
               </div>
+            </div>
+
+            {/* Dots */}
+            <div className="mt-4 flex justify-center gap-2">
+              {CHATS.map((c, i) => (
+                <button key={c.name} onClick={() => setSlide(i)} aria-label={`Show ${c.name} conversation`}
+                  className={`h-2.5 rounded-full transition-all ${i === slide ? 'w-7 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'}`} />
+              ))}
             </div>
           </div>
         </div>
