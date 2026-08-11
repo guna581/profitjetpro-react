@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CTA, Section, Card, Check, usePageTitle, wa } from '../ui.jsx'
 
+/**
+ * The mockup is the CUSTOMER's phone viewing the business chat, so the
+ * customer's messages ("them") sit on the RIGHT in green and the AI/business
+ * replies ("me") on the LEFT in white — real WhatsApp layout.
+ */
 const Bubble = ({ from, children, time }) => (
-  <div className={`flex ${from === 'me' ? 'justify-end' : 'justify-start'}`}>
+  <div className={`flex ${from === 'them' ? 'justify-end' : 'justify-start'}`}>
     <div className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-[13px] leading-snug shadow-sm
-      ${from === 'me' ? 'rounded-br-sm bg-[#d9fdd3] text-slate-800' : 'rounded-bl-sm bg-white text-slate-800'}`}>
+      ${from === 'them' ? 'rounded-br-sm bg-[#d9fdd3] text-slate-800' : 'rounded-bl-sm bg-white text-slate-800'}`}>
       {children}
       <span className="ml-2 align-bottom text-[10px] text-slate-400">{time}</span>
     </div>
@@ -14,8 +19,8 @@ const Bubble = ({ from, children, time }) => (
 
 /** A photo message bubble (CSS mockup — gradient + emoji stands in for the image). */
 const PhotoBubble = ({ from, emoji, gradient, caption, time }) => (
-  <div className={`flex ${from === 'me' ? 'justify-end' : 'justify-start'}`}>
-    <div className={`max-w-[80%] overflow-hidden rounded-2xl shadow-sm ${from === 'me' ? 'rounded-br-sm bg-[#d9fdd3]' : 'rounded-bl-sm bg-white'}`}>
+  <div className={`flex ${from === 'them' ? 'justify-end' : 'justify-start'}`}>
+    <div className={`max-w-[80%] overflow-hidden rounded-2xl shadow-sm ${from === 'them' ? 'rounded-br-sm bg-[#d9fdd3]' : 'rounded-bl-sm bg-white'}`}>
       <div className={`flex h-24 w-52 items-center justify-center bg-gradient-to-br ${gradient} text-4xl`}>{emoji}</div>
       <div className="px-3.5 py-2 text-[13px] leading-snug text-slate-800">
         {caption}
@@ -196,10 +201,12 @@ const CHATS = [
 export default function Home() {
   usePageTitle('')
   const [slide, setSlide] = useState(0)
+  const [paused, setPaused] = useState(false)
   useEffect(() => {
-    const t = setInterval(() => setSlide((s) => (s + 1) % CHATS.length), 5500)
+    if (paused) return
+    const t = setInterval(() => setSlide((s) => (s + 1) % CHATS.length), 7000)
     return () => clearInterval(t)
-  }, [])
+  }, [paused])
   return (
     <>
       {/* Hero */}
@@ -228,8 +235,15 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Chat mockup — auto-sliding across industries */}
-          <div className="mx-auto w-full max-w-sm">
+          {/* Chat mockup — auto-sliding across industries; pauses while hovered or touched */}
+          <div
+            className="mx-auto w-full max-w-sm"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
+            onTouchEnd={() => setPaused(false)}
+            onTouchCancel={() => setPaused(false)}
+          >
             <div className="overflow-hidden rounded-3xl border-8 border-slate-900 bg-[#efeae2] shadow-2xl">
               <div className="flex items-center gap-3 bg-brand-800 px-4 py-3 text-white">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-bold">{CHATS[slide].initials}</div>
