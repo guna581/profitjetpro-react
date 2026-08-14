@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { wa, CTA, WaIcon, PageLink } from './ui.jsx'
 import Home from './pages/Home.jsx'
+import { DemoIndex, DemoPage } from './pages/Demos.jsx'
 import Features from './pages/Features.jsx'
 import Industries from './pages/Industries.jsx'
 import HowItWorks from './pages/HowItWorks.jsx'
@@ -13,6 +14,7 @@ import Privacy from './pages/Privacy.jsx'
 import Refund from './pages/Refund.jsx'
 
 const NAV = [
+  { to: '/demo', label: 'Demos' },
   { to: '/features', label: 'Features' },
   { to: '/industries', label: 'Industries' },
   { to: '/how-it-works', label: 'How it works' },
@@ -88,6 +90,8 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/demo" element={<DemoIndex />} />
+          <Route path="/demo/:slug" element={<DemoPage />} />
           <Route path="/features" element={<Features />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
