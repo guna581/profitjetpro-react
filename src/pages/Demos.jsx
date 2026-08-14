@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { CTA, usePageTitle, wa } from '../ui.jsx'
 
@@ -72,32 +73,83 @@ const DEMOS = {
   },
   'real-estate': {
     icon: '🏠', initials: 'KR', name: 'KR Realty', tag: 'Real Estate demo',
-    title: 'Watch the AI qualify a buyer — in natural Tanglish',
-    sub: 'A buyer enquires the way real customers do — in Tamil-English mix. The AI answers every question, shares photos only when asked, and casually collects the name, property type, budget, area, interested property and site-visit plan — without ever feeling like a form. The yellow notes show what the agent receives.',
-    messages: [
-      { t: 'text', from: 'c', body: 'Vanakkam, veedu vangalam nu paakuren. Karaikudi la enna options irukku?' },
-      { t: 'text', from: 'ai', body: 'Vanakkam sir! 😊 Kandippa help panren. Neenga independent veedu paakureengala, illa flat ah plot ah?' },
-      { t: 'text', from: 'c', body: 'Independent veedu dhaan venum' },
-      { t: 'text', from: 'ai', body: 'Super sir! Budget approximate ah evvalavu vachirukeenga? Adhu theriyum na correct ah match panni kaatta mudiyum.' },
-      { t: 'text', from: 'c', body: '60 lakhs varaikkum pogalam' },
-      { t: 'text', from: 'ai', body: 'Nalla budget sir 👍 Entha area la venum? Sekkalai, Kalanivasal, Muthupattinam side la ippo nalla properties irukku.' },
-      { t: 'text', from: 'c', body: 'Sekkalai side nallarukum. School pakkathula irundha innum nallathu' },
-      { t: 'text', from: 'ai', body: 'Sekkalai la unga budget ku rendu semma options irukku sir — rendume nalla schools ku 5 nimisha distance dhaan. Photos anuppattuma?' },
-      { t: 'text', from: 'c', body: 'Aama, anupunga' },
-      { t: 'photo', src: '/demo/house1.jpg', caption: 'Green Park Villa — 3BHK · 1,650 sq.ft · ₹58 L · East facing · DTCP approved' },
-      { t: 'photo', src: '/demo/house2.jpg', caption: 'Lakeview House — 3BHK · 1,500 sq.ft · ₹55 L · Corner plot' },
-      { t: 'text', from: 'c', body: 'First veedu semma irukku! Patta clear ah? Loan kedaikuma?' },
-      { t: 'text', from: 'ai', body: 'Green Park Villa nalla choice sir! ✅ Patta clear, documents ellam ready. Bank loan ku naanga full ah assist pannuvom — SBI & Canara la nalla rates kedaikum. Innum oru plus — east facing, vaastu prakaram romba nallathu 😊' },
-      { t: 'text', from: 'c', body: 'Seri, direct ah paakanum. Eppo varalam?' },
-      { t: 'text', from: 'ai', body: 'Kandippa sir! Site visit ku Saturday 10:30 AM illa Sunday 11:00 AM — ethu convenient? Unga peru um sollunga, visit arrange panren.' },
-      { t: 'text', from: 'c', body: 'Saturday ok. En peru Ramesh. Oru 2 month kulla vangidanum nu plan' },
-      { t: 'text', from: 'ai', body: 'Semma Ramesh sir! ✅\n\n🏠 Green Park Villa\n📅 Saturday, 10:30 AM\n\nFriday anniku location & directions anuppuren. Namma agent Suresh angaye ungala meet pannuvaru. Paathutu decide pannunga, pressure illa 😊' },
-      { t: 'note', body: '👤 Lead captured LD-45: Ramesh · Independent house · ₹60 L · Sekkalai (near schools) · Interested: Green Park Villa · Site visit: Saturday 10:30 AM' },
-      { t: 'note', body: '🔥 AI graded: Serious Buyer (88/100) — "Clear budget, 2-month timeline, site visit booked"' },
-      { t: 'note', body: '🔔 Owner\'s phone: "New Serious Buyer — Ramesh, ₹60 L. Call today."' },
-      { t: 'text', from: 'c', body: 'Nandri! Saturday paakalam 👍' },
-      { t: 'text', from: 'ai', body: 'Nandri sir! Adhukulla property pathi edhavadhu doubt irundha, eppo venum na message pannunga 😊' },
-    ],
+    title: 'Watch the AI qualify a buyer — in the customer\'s own language',
+    sub: 'A buyer enquires the way real customers do. The AI answers every question, shares photos only when asked, and casually collects the name, property type, budget, area, interested property and site-visit plan — without ever feeling like a form. Switch the language to see the same conversation in Tanglish, Tamil or English.',
+    langs: { tanglish: 'Tanglish', tamil: 'தமிழ்', english: 'English' },
+    variants: {
+      tanglish: [
+        { t: 'text', from: 'c', body: 'Vanakkam, veedu vangalam nu paakuren. Karaikudi la enna options irukku?' },
+        { t: 'text', from: 'ai', body: 'Vanakkam sir! 😊 Kandippa help panren. Neenga independent veedu paakureengala, illa flat ah plot ah?' },
+        { t: 'text', from: 'c', body: 'Independent veedu dhaan venum' },
+        { t: 'text', from: 'ai', body: 'Super sir! Budget approximate ah evvalavu vachirukeenga? Adhu theriyum na correct ah match panni kaatta mudiyum.' },
+        { t: 'text', from: 'c', body: '60 lakhs varaikkum pogalam' },
+        { t: 'text', from: 'ai', body: 'Nalla budget sir 👍 Entha area la venum? Sekkalai, Kalanivasal, Muthupattinam side la ippo nalla properties irukku.' },
+        { t: 'text', from: 'c', body: 'Sekkalai side nallarukum. School pakkathula irundha innum nallathu' },
+        { t: 'text', from: 'ai', body: 'Sekkalai la unga budget ku rendu semma options irukku sir — rendume nalla schools ku 5 nimisha distance dhaan. Photos anuppattuma?' },
+        { t: 'text', from: 'c', body: 'Aama, anupunga' },
+        { t: 'photo', src: '/demo/house1.jpg', caption: 'Green Park Villa — 3BHK · 1,650 sq.ft · ₹58 L · East facing · DTCP approved' },
+        { t: 'photo', src: '/demo/house2.jpg', caption: 'Lakeview House — 3BHK · 1,500 sq.ft · ₹55 L · Corner plot' },
+        { t: 'text', from: 'c', body: 'First veedu semma irukku! Patta clear ah? Loan kedaikuma?' },
+        { t: 'text', from: 'ai', body: 'Green Park Villa nalla choice sir! ✅ Patta clear, documents ellam ready. Bank loan ku naanga full ah assist pannuvom — SBI & Canara la nalla rates kedaikum. Innum oru plus — east facing, vaastu prakaram romba nallathu 😊' },
+        { t: 'text', from: 'c', body: 'Seri, direct ah paakanum. Eppo varalam?' },
+        { t: 'text', from: 'ai', body: 'Kandippa sir! Site visit ku Saturday 10:30 AM illa Sunday 11:00 AM — ethu convenient? Unga peru um sollunga, visit arrange panren.' },
+        { t: 'text', from: 'c', body: 'Saturday ok. En peru Ramesh. Oru 2 month kulla vangidanum nu plan' },
+        { t: 'text', from: 'ai', body: 'Semma Ramesh sir! ✅\n\n🏠 Green Park Villa\n📅 Saturday, 10:30 AM\n\nFriday anniku location & directions anuppuren. Namma agent Suresh angaye ungala meet pannuvaru. Paathutu decide pannunga, pressure illa 😊' },
+        { t: 'note', body: '👤 Lead captured LD-45: Ramesh · Independent house · ₹60 L · Sekkalai (near schools) · Interested: Green Park Villa · Site visit: Saturday 10:30 AM' },
+        { t: 'note', body: '🔥 AI graded: Serious Buyer (88/100) — "Clear budget, 2-month timeline, site visit booked"' },
+        { t: 'note', body: '🔔 Owner\'s phone: "New Serious Buyer — Ramesh, ₹60 L. Call today."' },
+        { t: 'text', from: 'c', body: 'Nandri! Saturday paakalam 👍' },
+        { t: 'text', from: 'ai', body: 'Nandri sir! Adhukulla property pathi edhavadhu doubt irundha, eppo venum na message pannunga 😊' },
+      ],
+      tamil: [
+        { t: 'text', from: 'c', body: 'வணக்கம், வீடு வாங்கலாம்னு பாக்குறேன். காரைக்குடியில என்ன options இருக்கு?' },
+        { t: 'text', from: 'ai', body: 'வணக்கம் சார்! 😊 கண்டிப்பா ஹெல்ப் பண்றேன். நீங்க independent வீடா, இல்ல flat ஆ plot ஆ பாக்குறீங்க?' },
+        { t: 'text', from: 'c', body: 'Independent வீடு தான் வேணும்' },
+        { t: 'text', from: 'ai', body: 'சூப்பர் சார்! Budget approximate-ஆ எவ்வளவு வச்சிருக்கீங்க? அது தெரிஞ்சா சரியா match பண்ணி காட்ட முடியும்.' },
+        { t: 'text', from: 'c', body: '60 லட்சம் வரைக்கும் போகலாம்' },
+        { t: 'text', from: 'ai', body: 'நல்ல budget சார் 👍 எந்த ஏரியாவுல வேணும்? செக்காலை, கலணிவாசல், முத்துப்பட்டினம் பக்கம் இப்போ நல்ல properties இருக்கு.' },
+        { t: 'text', from: 'c', body: 'செக்காலை பக்கம் நல்லாருக்கும். ஸ்கூல் பக்கத்துல இருந்தா இன்னும் நல்லது' },
+        { t: 'text', from: 'ai', body: 'செக்காலையில உங்க budget-க்கு ரெண்டு செம்ம options இருக்கு சார் — ரெண்டுமே நல்ல ஸ்கூல்களுக்கு 5 நிமிஷ தூரம் தான். Photos அனுப்பட்டுமா?' },
+        { t: 'text', from: 'c', body: 'ஆமா, அனுப்புங்க' },
+        { t: 'photo', src: '/demo/house1.jpg', caption: 'Green Park Villa — 3BHK · 1,650 sq.ft · ₹58 L · East facing · DTCP approved' },
+        { t: 'photo', src: '/demo/house2.jpg', caption: 'Lakeview House — 3BHK · 1,500 sq.ft · ₹55 L · Corner plot' },
+        { t: 'text', from: 'c', body: 'First வீடு செம்மயா இருக்கு! பட்டா clear-ஆ? Loan கிடைக்குமா?' },
+        { t: 'text', from: 'ai', body: 'Green Park Villa நல்ல choice சார்! ✅ பட்டா clear, documents எல்லாம் ready. Bank loan-க்கு நாங்க full-ஆ assist பண்ணுவோம் — SBI & Canara-ல நல்ல rates கிடைக்கும். இன்னொரு plus — east facing, வாஸ்து படி ரொம்ப நல்லது 😊' },
+        { t: 'text', from: 'c', body: 'சரி, direct-ஆ பாக்கணும். எப்போ வரலாம்?' },
+        { t: 'text', from: 'ai', body: 'கண்டிப்பா சார்! Site visit-க்கு சனிக்கிழமை 10:30 AM இல்ல ஞாயிறு 11:00 AM — எது convenient? உங்க பேரும் சொல்லுங்க, visit arrange பண்றேன்.' },
+        { t: 'text', from: 'c', body: 'சனிக்கிழமை ok. என் பேரு ரமேஷ். ஒரு 2 மாசத்துக்குள்ள வாங்கிடணும்னு plan' },
+        { t: 'text', from: 'ai', body: 'செம்ம ரமேஷ் சார்! ✅\n\n🏠 Green Park Villa\n📅 சனிக்கிழமை, 10:30 AM\n\nவெள்ளிக்கிழமை location & directions அனுப்புறேன். நம்ம agent சுரேஷ் அங்கயே உங்கள meet பண்ணுவாரு. பாத்துட்டு decide பண்ணுங்க, pressure இல்ல 😊' },
+        { t: 'note', body: '👤 Lead captured LD-45: Ramesh · Independent house · ₹60 L · Sekkalai (near schools) · Interested: Green Park Villa · Site visit: Saturday 10:30 AM' },
+        { t: 'note', body: '🔥 AI graded: Serious Buyer (88/100) — "Clear budget, 2-month timeline, site visit booked"' },
+        { t: 'note', body: '🔔 Owner\'s phone: "New Serious Buyer — Ramesh, ₹60 L. Call today."' },
+        { t: 'text', from: 'c', body: 'நன்றி! சனிக்கிழமை பாக்கலாம் 👍' },
+        { t: 'text', from: 'ai', body: 'நன்றி சார்! அதுக்குள்ள property பத்தி எதாவது doubt இருந்தா, எப்போ வேணும்னாலும் message பண்ணுங்க 😊' },
+      ],
+      english: [
+        { t: 'text', from: 'c', body: 'Hi, I\'m looking to buy a house. What options do you have in Karaikudi?' },
+        { t: 'text', from: 'ai', body: 'Welcome! 😊 Happy to help. Are you looking for an independent house, a flat, or a plot?' },
+        { t: 'text', from: 'c', body: 'An independent house.' },
+        { t: 'text', from: 'ai', body: 'Great! What\'s your approximate budget? That helps me show you the right matches.' },
+        { t: 'text', from: 'c', body: 'I can go up to 60 lakhs.' },
+        { t: 'text', from: 'ai', body: 'Good budget 👍 Which area do you prefer? We have excellent properties in Sekkalai, Kalanivasal and Muthupattinam right now.' },
+        { t: 'text', from: 'c', body: 'Sekkalai side would be nice. Even better if it\'s near a school.' },
+        { t: 'text', from: 'ai', body: 'Perfect — we have two excellent options in Sekkalai within your budget, both just 5 minutes from good schools. Shall I send photos?' },
+        { t: 'text', from: 'c', body: 'Yes, please send them.' },
+        { t: 'photo', src: '/demo/house1.jpg', caption: 'Green Park Villa — 3BHK · 1,650 sq.ft · ₹58 L · East facing · DTCP approved' },
+        { t: 'photo', src: '/demo/house2.jpg', caption: 'Lakeview House — 3BHK · 1,500 sq.ft · ₹55 L · Corner plot' },
+        { t: 'text', from: 'c', body: 'The first house looks beautiful! Is the patta clear? Can I get a loan?' },
+        { t: 'text', from: 'ai', body: 'Great choice! ✅ Green Park Villa has clear patta and all documents ready. We fully assist with bank loans — good rates available at SBI & Canara. One more plus: it\'s east facing, excellent as per vaastu 😊' },
+        { t: 'text', from: 'c', body: 'Okay, I\'d like to see it in person. When can I come?' },
+        { t: 'text', from: 'ai', body: 'Of course! For the site visit — Saturday 10:30 AM or Sunday 11:00 AM, which is convenient? And may I have your name to arrange the visit?' },
+        { t: 'text', from: 'c', body: 'Saturday works. I\'m Ramesh. Planning to buy within 2 months.' },
+        { t: 'text', from: 'ai', body: 'Excellent, Ramesh! ✅\n\n🏠 Green Park Villa\n📅 Saturday, 10:30 AM\n\nI\'ll send the location and directions on Friday. Our agent Suresh will meet you there. Take your time and decide — no pressure 😊' },
+        { t: 'note', body: '👤 Lead captured LD-45: Ramesh · Independent house · ₹60 L · Sekkalai (near schools) · Interested: Green Park Villa · Site visit: Saturday 10:30 AM' },
+        { t: 'note', body: '🔥 AI graded: Serious Buyer (88/100) — "Clear budget, 2-month timeline, site visit booked"' },
+        { t: 'note', body: '🔔 Owner\'s phone: "New Serious Buyer — Ramesh, ₹60 L. Call today."' },
+        { t: 'text', from: 'c', body: 'Thank you! See you Saturday 👍' },
+        { t: 'text', from: 'ai', body: 'Thank you! If you have any questions about the property before then, message me anytime 😊' },
+      ],
+    },
   },
   'clinic-booking': {
     icon: '🦷', initials: 'SD', name: 'Smile Dental Clinic', tag: 'Appointment Booking demo',
@@ -144,10 +196,10 @@ const DEMOS = {
 
 /* ---------- phone frame ---------- */
 
-function Phone({ demo }) {
+function Phone({ demo, messages }) {
   return (
     <div className="mx-auto w-full max-w-[390px]">
-      <div className="overflow-hidden rounded-3xl border-8 border-slate-900 shadow-2xl">
+      <div className="overflow-hidden rounded-3xl border-[6px] border-slate-900 shadow-2xl sm:border-8">
         <div className="flex items-center gap-3 bg-brand-800 px-4 py-3 text-white">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-sm font-bold">{demo.initials}</div>
           <div className="min-w-0 flex-1">
@@ -156,8 +208,8 @@ function Phone({ demo }) {
           </div>
           <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold">AI</span>
         </div>
-        <div className="h-[560px] space-y-2.5 overflow-y-auto bg-[#efeae2] px-3 py-4">
-          {demo.messages.map((m, i) => {
+        <div className="h-[480px] space-y-2.5 overflow-y-auto bg-[#efeae2] px-3 py-4 sm:h-[560px]">
+          {messages.map((m, i) => {
             if (m.t === 'photo') return <Photo key={i} src={m.src} caption={m.caption} />
             if (m.t === 'pay') return <PayLink key={i} refNo={m.refNo} amount={m.amount} />
             if (m.t === 'note') return <Note key={i}>{m.body}</Note>
@@ -210,39 +262,63 @@ export function DemoIndex() {
 export function DemoPage() {
   const { slug } = useParams()
   const demo = DEMOS[slug]
+  const [lang, setLang] = useState('tanglish')
   usePageTitle(demo ? demo.tag : 'Demo')
   if (!demo) return <Navigate to="/demo" replace />
 
+  const messages = demo.variants ? (demo.variants[lang] || demo.variants.tanglish) : demo.messages
+
   return (
-    <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-          <Link to="/demo" className="mb-6 inline-block text-sm font-semibold text-slate-500 hover:text-ink">← All demos</Link>
-          <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div className="lg:sticky lg:top-24">
-              <p className="mb-2 text-sm font-bold uppercase tracking-wider text-brand-600">{demo.tag}</p>
-              <h1 className="text-3xl font-extrabold tracking-tight text-ink">{demo.title}</h1>
-              <p className="mt-4 text-lg leading-relaxed text-slate-600">{demo.sub}</p>
-              <ul className="mt-6 space-y-2 text-sm text-slate-600">
-                <li>💬 Every message you see is how the AI actually responds</li>
-                <li>🟨 Yellow notes show what happens behind the scenes</li>
-                <li>📱 The owner manages all of it from the ProfitJet Pro app</li>
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <CTA text={`Hi! I watched the ${demo.tag.replace(' demo', '')} demo — I want this for my business.`} label="I want this — WhatsApp us" />
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2 text-xs">
-                {Object.entries(DEMOS).filter(([s]) => s !== slug).map(([s, d]) => (
-                  <Link key={s} to={`/demo/${s}`} className="rounded-full border border-slate-200 px-3 py-1.5 font-medium text-slate-600 hover:border-brand-400 hover:text-brand-700">
-                    {d.icon} {d.tag.replace(' demo', '')}
-                  </Link>
-                ))}
-              </div>
+    <section className="bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-14">
+        <Link to="/demo" className="mb-5 inline-block text-sm font-semibold text-slate-500 hover:text-ink">← All demos</Link>
+
+        {/* Title — full width, always first */}
+        <div className="max-w-3xl">
+          <p className="mb-2 text-sm font-bold uppercase tracking-wider text-brand-600">{demo.tag}</p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{demo.title}</h1>
+          <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">{demo.sub}</p>
+        </div>
+
+        {/* Language switcher (demos that have variants) */}
+        {demo.langs && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Chat language:</span>
+            {Object.entries(demo.langs).map(([key, label]) => (
+              <button key={key} onClick={() => setLang(key)}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition
+                  ${lang === key ? 'bg-brand-600 text-white shadow' : 'border border-slate-200 text-slate-600 hover:border-brand-400 hover:text-brand-700'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Mobile: phone right after the title. Desktop: info left (sticky), phone right. */}
+        <div className="mt-7 grid items-start gap-8 sm:mt-10 lg:grid-cols-2 lg:gap-10">
+          <div className="order-1 lg:order-2">
+            <Phone demo={demo} messages={messages} />
+          </div>
+          <div className="order-2 lg:order-1 lg:sticky lg:top-24">
+            <ul className="space-y-2 text-sm text-slate-600">
+              <li>💬 Every message you see is how the AI actually responds</li>
+              <li>🟨 Yellow notes show what happens behind the scenes</li>
+              <li>📱 The owner manages all of it from the ProfitJet Pro app</li>
+            </ul>
+            <div className="mt-6">
+              <CTA text={`Hi! I watched the ${demo.tag.replace(' demo', '')} demo — I want this for my business.`} label="I want this — WhatsApp us" />
             </div>
-            <Phone demo={demo} />
+            <p className="mb-2 mt-8 text-xs font-semibold uppercase tracking-wide text-slate-400">More demos</p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              {Object.entries(DEMOS).filter(([s]) => s !== slug).map(([s, d]) => (
+                <Link key={s} to={`/demo/${s}`} className="rounded-full border border-slate-200 px-3 py-1.5 font-medium text-slate-600 hover:border-brand-400 hover:text-brand-700">
+                  {d.icon} {d.tag.replace(' demo', '')}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
