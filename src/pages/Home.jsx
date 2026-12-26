@@ -226,7 +226,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CTA large light text="Hi! I saw profitjetpro.com — I want a free demo of ProfitJet Pro for my business." label="Get a free live demo" />
-              <Link to="/how-it-works" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
+              <Link to="/whatsapp/how-it-works" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
                 See how it works →
               </Link>
             </div>
@@ -310,7 +310,7 @@ export default function Home() {
           <Card icon="📱" title="Everything in one app">Chats, orders, leads, payments — the ProfitJet Pro app keeps your whole team in sync.</Card>
         </div>
         <div className="mt-10 text-center">
-          <Link to="/features" className="font-semibold text-brand-700 underline-offset-4 hover:underline">Explore all features →</Link>
+          <Link to="/whatsapp/features" className="font-semibold text-brand-700 underline-offset-4 hover:underline">Explore all features →</Link>
         </div>
       </Section>
 

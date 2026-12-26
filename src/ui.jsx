@@ -2,13 +2,14 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
 export const WA_NUMBER = '917200602721'
+export const SUPPORT_EMAIL = 'support@adbrainz.com'
 export const wa = (text = "Hi! I want to know more about ProfitJet Pro.") =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 
 /** Sets the document title per page. */
 export function usePageTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · ProfitJet Pro` : 'ProfitJet Pro — 24/7 AI Assistant for Your WhatsApp Business'
+    document.title = title ? `${title} · ProfitJet Pro` : 'ProfitJet Pro — AI Business Software by AdBrainz Technologies'
   }, [title])
 }
 
@@ -72,7 +73,7 @@ export const LegalPage = ({ title, updated, children }) => (
       {children}
     </div>
     <div className="mt-12 rounded-xl bg-slate-50 p-5 text-sm text-slate-600">
-      Questions about this policy? <a className="font-semibold text-brand-700 underline" href={wa('Hi, I have a question about your policies.')}>Message us on WhatsApp</a> — AdBrainz Technologies, Karaikudi, Tamil Nadu, India.
+      Questions about this policy? Email <a className="font-semibold text-brand-700 underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> or <a className="font-semibold text-brand-700 underline" href={wa('Hi, I have a question about your policies.')}>message us on WhatsApp</a> — AdBrainz Technologies, Karaikudi, Tamil Nadu, India.
     </div>
   </div>
 )

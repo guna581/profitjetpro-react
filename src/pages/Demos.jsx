@@ -355,7 +355,7 @@ export function DemoIndex() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {Object.entries(DEMOS).map(([slug, d]) => (
-            <Link key={slug} to={`/demo/${slug}`}
+            <Link key={slug} to={`/whatsapp/demo/${slug}`}
               className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
               <div className="mb-3 text-4xl">{d.icon}</div>
               <h2 className="text-lg font-extrabold text-ink">{d.tag.replace(' demo', '')}</h2>
@@ -377,14 +377,14 @@ export function DemoPage() {
   const demo = DEMOS[slug]
   const [lang, setLang] = useState('tanglish')
   usePageTitle(demo ? demo.tag : 'Demo')
-  if (!demo) return <Navigate to="/demo" replace />
+  if (!demo) return <Navigate to="/whatsapp/demo" replace />
 
   const messages = demo.variants[lang] || demo.variants.tanglish
 
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-14">
-        <Link to="/demo" className="mb-5 inline-block text-sm font-semibold text-slate-500 hover:text-ink">← All demos</Link>
+        <Link to="/whatsapp/demo" className="mb-5 inline-block text-sm font-semibold text-slate-500 hover:text-ink">← All demos</Link>
 
         {/* Title — always first */}
         <div className="max-w-3xl">
@@ -422,7 +422,7 @@ export function DemoPage() {
             <p className="mb-2 mt-8 text-xs font-semibold uppercase tracking-wide text-slate-400">More demos</p>
             <div className="flex flex-wrap gap-2 text-xs">
               {Object.entries(DEMOS).filter(([s]) => s !== slug).map(([s, d]) => (
-                <Link key={s} to={`/demo/${s}`} className="rounded-full border border-slate-200 px-3 py-1.5 font-medium text-slate-600 hover:border-brand-400 hover:text-brand-700">
+                <Link key={s} to={`/whatsapp/demo/${s}`} className="rounded-full border border-slate-200 px-3 py-1.5 font-medium text-slate-600 hover:border-brand-400 hover:text-brand-700">
                   {d.icon} {d.tag.replace(' demo', '')}
                 </Link>
               ))}
